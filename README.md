@@ -1,6 +1,6 @@
-# AETHER — One Night
+# SYNAPSE — One Night
 
-Scroll-driven cinematic landing page concept for AETHER, an AI software studio.
+Scroll-driven cinematic landing page concept for SYNAPSE, an AI software studio.
 
 - Live: https://pdw03059.github.io/aether-one-night/
 - Scroll the page to play the 62-second film frame by frame (scroll = timeline).
