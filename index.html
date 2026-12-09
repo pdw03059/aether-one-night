@@ -312,6 +312,18 @@ html.fine,html.fine a,html.fine button,html.fine input{cursor:none}
  .sec{min-height:auto;padding:12vh var(--pad)}
  .eng{width:100%}
 }
+
+/* ===== v6 ===== */
+:root{--ft:66px;--fb:56px;--cw:min(calc(100vw - 2*var(--pad)), calc((100svh - var(--ft) - var(--fb))*1.99));--cl:calc((100vw - var(--cw))/2);--ci:calc(var(--cl) + clamp(40px,5vw,96px))}
+#seq .vwrap,#seq .lens,#seq .shade,#seq .vig{left:var(--cl);right:var(--cl)}
+#seq .b-s.p-c{left:50%;right:auto;width:min(1300px,90vw)}
+#seq .b-s.p-c .H{font-size:clamp(48px,5.4vw,104px)}
+#seq .b-s .H{font-size:clamp(44px,5vw,94px)}
+#skip{right:calc(var(--cl) + 22px)}
+.hud{left:var(--cl);right:var(--cl)}
+#bgfix video{filter:blur(9px) saturate(1.15) brightness(.7)}
+@media (max-width:900px){:root{--ft:70px;--cw:calc(100vw - 24px);--cl:12px;--ci:28px}
+ #seq .b-s .H{font-size:clamp(30px,8.4vw,42px)} #seq .b-s.p-c .H{font-size:clamp(30px,8.6vw,44px)} #seq .b-s.p-c{width:92vw} .hud{left:var(--pad);right:var(--pad)}}
 </style>
 </head>
 <body>
