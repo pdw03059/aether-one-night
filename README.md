@@ -1,4 +1,4 @@
-# SYNAPSE — One Night
+# SYNAPSE — Thought, made real.
 
 Scroll-driven cinematic landing page concept for SYNAPSE, an AI software studio.
 
