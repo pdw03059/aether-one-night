@@ -46,7 +46,7 @@ nav .links{display:flex;gap:34px;font-family:var(--mono);font-size:11px;letter-s
 nav .links a{transition:color .3s}nav .links a:hover{color:var(--lime)}
 nav .r{justify-self:end}
 #seq{position:relative;height:1400vh}
-#seq .stick{position:sticky;top:0;height:100svh;overflow:hidden;background:#000;transform:scale(calc(1 - var(--cov,0)*.06));transform-origin:50% 30%;filter:brightness(calc(1 - var(--cov,0)*.55))}
+#seq .stick{position:sticky;top:0;height:100svh;overflow:hidden;background:#000;opacity:calc(1 - var(--cov,0))}
 #os{margin-top:-100vh;border-top:0;padding-top:clamp(160px,24vh,260px)}
 #seq{z-index:1}
 .sec,footer{position:relative;z-index:3;background:transparent;border-top-color:rgba(184,194,181,.08)}
