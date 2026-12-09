@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#080D09; --bg2:#0C130E; --card:#0E1610; --fg:#F5F5F0; --silver:#B8C2B5; --mute:rgba(184,194,181,.72); --dim:rgba(184,194,181,.42);
+  --bg:#080D09; --bg2:#0C130E; --card:#0E1610; --fg:#F5F5F0; --silver:#B8C2B5; --mute:rgba(214,222,210,.80); --dim:rgba(184,194,181,.42);
   --line:rgba(184,194,181,.12); --line2:rgba(184,194,181,.22);
   --lime:#B7FF2A; --limeA:rgba(183,255,42,.14); --limeB:rgba(183,255,42,.32);
   --kr:'Pretendard Variable',Pretendard,system-ui,sans-serif; --en:'Inter Tight','Pretendard Variable',system-ui,sans-serif;
@@ -46,15 +46,15 @@ nav .links{display:flex;gap:34px;font-family:var(--mono);font-size:11px;letter-s
 nav .links a{transition:color .3s}nav .links a:hover{color:var(--lime)}
 nav .r{justify-self:end}
 #seq{position:relative;height:1400vh}
-#seq .stick{position:sticky;top:0;height:100svh;overflow:hidden;background:#000;opacity:calc(1 - var(--cov,0))}
-#os{margin-top:-100vh;border-top:0;padding-top:clamp(160px,24vh,260px)}
+#seq .stick{position:sticky;top:0;height:100svh;overflow:hidden;background:#000;opacity:var(--so,1)}
+#os{margin-top:-100vh;border-top:0;padding-top:46vh}
 #seq{z-index:1}
 .sec,footer{position:relative;z-index:3;background:transparent;border-top-color:rgba(184,194,181,.08)}
 #bgfix{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#050806}
-#bgfix video{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:0;transition:opacity 1.4s var(--ease);transform:translate3d(0,var(--bgy,0px),0) scale(1.02)}
+#bgfix video{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;opacity:0;transition:opacity 1.6s var(--ease);transform:translate3d(0,var(--bgy,0px),0) scale(1.04);filter:blur(18px) saturate(1.15) brightness(.62)}
 #bgfix video.on{opacity:1}
-#bgfix::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,rgba(8,13,9,.42),rgba(8,13,9,.82) 100%),linear-gradient(180deg,rgba(8,13,9,.25),rgba(8,13,9,.55))}
-.glass{background:rgba(12,19,14,.52)!important;backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
+#bgfix::after{content:"";position:absolute;inset:0;background:radial-gradient(110% 85% at 50% 45%,rgba(8,13,9,.38),rgba(8,13,9,.86) 100%),rgba(8,13,9,.28)}
+.glass{background:rgba(10,16,12,.70)!important;backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
 .amb{position:absolute;inset:-12%;width:124%;height:124%;filter:blur(70px) saturate(1.35) brightness(.62);opacity:.95}
 .vwrap{position:absolute;inset:0;overflow:hidden;background:#000 url(media/film-poster.jpg) center/cover}
 .vcam{position:absolute;inset:0;transform:scale(var(--cs,1)) translate3d(var(--cx,0),var(--cy,0),0);will-change:transform}
@@ -110,7 +110,7 @@ nav .r{justify-self:end}
 .spin{transform-origin:500px 500px;animation:spin 60s linear infinite}.spin.r{animation-direction:reverse;animation-duration:90s}
 .concepts{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .cc{text-align:center}
-.cc .scr{aspect-ratio:4/3.3;border:1px solid var(--line2);border-radius:14px;background:rgba(12,19,14,.55);backdrop-filter:blur(14px);padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .5s,box-shadow .5s,transform .6s var(--ease)}
+.cc .scr{aspect-ratio:4/3.3;border:1px solid var(--line2);border-radius:14px;background:rgba(10,16,12,.72);backdrop-filter:blur(14px);padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .5s,box-shadow .5s,transform .6s var(--ease)}
 .cc .lab{margin-top:18px;margin-bottom:0;color:var(--silver);transition:color .5s}
 .cc.pick .scr{border-color:var(--lime);box-shadow:0 0 0 4px var(--limeA),0 30px 80px -30px rgba(183,255,42,.45);transform:translateY(-6px)}
 .cc.pick .lab{color:var(--lime)}
@@ -154,7 +154,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 .sw.on::after{transform:translateX(18px)}
 .ctl .foot{text-align:center;margin-top:14px;font-size:13px;color:var(--dim)}
 .kinds{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.kind{position:relative;padding:36px 20px 30px;text-align:center;border:1px solid var(--line2);border-radius:16px;background:rgba(14,22,16,.75);backdrop-filter:blur(6px);transition:border-color .4s,transform .5s var(--ease),box-shadow .4s}
+.kind{position:relative;padding:36px 20px 30px;text-align:center;border:1px solid var(--line2);border-radius:16px;background:rgba(10,16,12,.72);backdrop-filter:blur(12px);transition:border-color .4s,transform .5s var(--ease),box-shadow .4s}
 .kind svg{width:42px;height:42px;stroke:var(--lime);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .kind span{display:block;margin-top:16px;font-size:clamp(15px,1.3vw,19px);font-weight:500}
 .kind:hover{border-color:var(--lime);box-shadow:0 24px 60px -24px rgba(183,255,42,.4)}
@@ -383,7 +383,7 @@ let seeking=false; sv.addEventListener('seeking',()=>seeking=true); sv.addEventL
 const prime=()=>{ const p=sv.play(); if(p) p.then(()=>sv.pause()).catch(()=>{}); removeEventListener('touchstart',prime); }; addEventListener('touchstart',prime,{passive:true});
 blobOf(SRC,(g,t)=>{ $('#ld').textContent=t&&g<t?'LOADING '+Math.round(g/t*100)+'%':''; }).then(u=>{ const t=sv.currentTime; sv.src=u; sv.addEventListener('loadedmetadata',()=>{ try{sv.currentTime=t;}catch(e){} },{once:true}); $('#ld').textContent=''; }).catch(()=>{$('#ld').textContent='';});
 const beats=$$('#seq .beat');
-let target=T0, cur=T0, ambN=0; const actx=document.getElementById('amb').getContext('2d');
+let covv=0, target=T0, cur=T0, ambN=0; const actx=document.getElementById('amb').getContext('2d');
 const fmt=t=>'0'+Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);};
 function frame(){
@@ -394,6 +394,7 @@ function frame(){
   let ci=0; CH.forEach((c,i)=>{ if(t>=c[0]) ci=i; }); const a=CH[ci][0], b=(CH[ci+1]||[DUR])[0]; const lp=(t-a)/Math.max(.01,b-a), dir=ci%2?-1:1;
   
   beats.forEach(el=>{ const A=+el.dataset.a, B=+el.dataset.b, f=.7; let o=A<0?1-sm(B-f,B,t):Math.min(sm(A,A+f,t),1-sm(B-f,B,t));
+    if(el.classList.contains('b-end')) o*=Math.max(0,1-covv*2.4);
     el.style.opacity=o.toFixed(3); el.classList.toggle('live',o>.5);
     const end=el.classList.contains('b-end'), cen=el.classList.contains('p-c');
     const p=A<0?Math.min(1,Math.max(0,t/B)):Math.min(1,Math.max(0,(t-A)/(Math.min(B,A+7)-A)));
@@ -409,7 +410,7 @@ function frame(){
 requestAnimationFrame(frame);
 function onScroll(){
   const r=seq.getBoundingClientRect(); const span=seq.offsetHeight-2*innerHeight; const sp=Math.min(1,Math.max(0,-r.top/span));
-  seq.style.setProperty('--cov',Math.min(1,Math.max(0,(-r.top-span)/innerHeight)).toFixed(3));
+  covv=Math.min(1,Math.max(0,(-r.top-span)/innerHeight)); seq.style.setProperty('--cov',covv.toFixed(3)); seq.style.setProperty('--so',Math.max(0,1-covv*1.7).toFixed(3));
   target=T0+sp*(DUR-T0-.06); $('#hp').style.width=(sp*100)+'%'; $('#tc').textContent=fmt(target);
   let c=CH[0]; for(const x of CH) if(target>=x[0]) c=x; $('#hch').textContent=c[1]+' — '+c[2];
   nav.classList.toggle('solid',r.bottom<innerHeight*.6);
