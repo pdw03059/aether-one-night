@@ -48,7 +48,7 @@ nav .r{justify-self:end}
 #seq{position:relative;height:1300vh}
 #seq .stick{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
 .amb{position:absolute;inset:-12%;width:124%;height:124%;filter:blur(70px) saturate(1.35) brightness(.62);opacity:.95}
-.vwrap{position:absolute;left:50%;top:50%;width:min(88vw,calc(80svh*16/9));aspect-ratio:16/9;overflow:hidden;border-radius:6px;transform:translate(-50%,-52%) translate3d(var(--px,0),var(--py,0),0);transition:transform 1.1s var(--ease);box-shadow:0 50px 140px -20px rgba(0,0,0,.75),0 0 0 1px rgba(245,245,240,.07)}
+.vwrap{position:absolute;inset:0;overflow:hidden}
 .vcam{position:absolute;inset:0;transform:scale(var(--cs,1)) translate3d(var(--cx,0),var(--cy,0),0);will-change:transform}
 #scrub{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lens{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:soft-light;opacity:var(--lo,0);transition:opacity .8s;background:radial-gradient(620px circle at var(--lx,50%) var(--ly,50%),rgba(255,250,235,.28),transparent 60%)}
@@ -74,7 +74,7 @@ nav .r{justify-self:end}
 .hud .bar{height:1px;background:var(--line2);position:relative}.hud .bar i{position:absolute;inset:0 auto 0 0;background:var(--lime);width:0;box-shadow:0 0 10px var(--lime)}
 .hud .bar b{position:absolute;top:-3px;width:1px;height:7px;background:var(--dim)}
 .hud .ch{text-align:right}
-@media (max-width:900px){.vwrap{width:100vw;height:56svh;aspect-ratio:auto;top:40%;border-radius:0;box-shadow:none}}
+@media (max-width:900px){.vwrap{inset:auto 0 auto 0;top:40%;height:56svh;transform:translateY(-50%)}}
 #ld{position:absolute;right:var(--pad);top:92px;z-index:5;font-family:var(--mono);font-size:11px;color:var(--dim)}
 .sec{position:relative;padding:clamp(120px,17vh,210px) var(--pad);border-top:1px solid var(--line)}
 .sec.c{text-align:center}
@@ -358,7 +358,7 @@ function frame(){
   if(sv.readyState>=2 && (++ambN%3===0)){ try{ actx.drawImage(sv,0,0,48,27);}catch(e){} }
   const t=cur, mob=innerWidth<=900;
   let ci=0; CH.forEach((c,i)=>{ if(t>=c[0]) ci=i; }); const a=CH[ci][0], b=(CH[ci+1]||[DUR])[0]; const lp=(t-a)/Math.max(.01,b-a), dir=ci%2?-1:1;
-  seq.style.setProperty('--cs',(1+.03*lp).toFixed(4)); seq.style.setProperty('--cx',(dir*lp*.5).toFixed(3)+'%'); seq.style.setProperty('--cy',(-lp*.25).toFixed(3)+'%');
+  
   beats.forEach(el=>{ const A=+el.dataset.a, B=+el.dataset.b, f=.7; let o=A<0?1-sm(B-f,B,t):Math.min(sm(A,A+f,t),1-sm(B-f,B,t));
     el.style.opacity=o.toFixed(3); el.classList.toggle('live',o>.5);
     const y=(1-o)*26;
