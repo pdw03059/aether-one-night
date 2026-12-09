@@ -232,6 +232,86 @@ html.fine,html.fine a,html.fine button,html.fine input{cursor:none}
 #veil.on{opacity:1}
 @media (max-width:900px){#skip{right:16px;bottom:58px;height:50px;padding:0 6px 0 18px;font-size:14px}#skip .ring{width:36px;height:36px}#skip .ring svg{inset:-5px;width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){#skip{animation:none}}
+
+/* ===== v5: website framing + legible type + one-screen sections ===== */
+:root{--ft:84px;--fb:72px;--ci:calc(var(--pad) + 56px)}
+#seq .stick{background:var(--bg)}
+#seq .vwrap,#seq .lens,#seq .shade,#seq .vig{inset:auto;top:var(--ft);left:var(--pad);right:var(--pad);bottom:var(--fb);border-radius:22px;transform:none}
+#seq .vwrap{box-shadow:0 40px 100px -20px rgba(0,0,0,.7),0 0 0 1px rgba(245,245,240,.08)}
+#seq .amb{opacity:.55}
+#seq .shade{background:linear-gradient(90deg,rgba(8,13,9,.62) 0%,rgba(8,13,9,.25) 38%,rgba(8,13,9,0) 60%),linear-gradient(0deg,rgba(8,13,9,.55),rgba(8,13,9,0) 40%),linear-gradient(180deg,rgba(8,13,9,.35),rgba(8,13,9,0) 26%)}
+#seq .shade::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(8,13,9,.5),rgba(8,13,9,0) 40%);opacity:var(--rs,0)}
+#seq .b-s{left:var(--ci);bottom:calc(var(--fb) + 9vh);width:min(860px,70vw)}
+#seq .b-s .lab{font-size:13px;margin-bottom:20px}
+#seq .b-s .H{font-size:clamp(40px,4.6vw,86px);font-weight:300;line-height:1.16}
+#seq .b-s .H .l{font-weight:500}
+#seq .b-s .H{white-space:nowrap}
+#seq .b-s.p-br,#seq .b-s.p-tl{width:auto;max-width:none}
+#seq .b-s .en{font-size:clamp(17px,1.4vw,22px);margin-top:16px}
+#seq .b-s .sub{font-size:clamp(15px,1.15vw,18px);color:rgba(245,245,240,.85)}
+#seq .chip{height:42px;padding:0 18px;font-size:15px}
+#seq .p-tl{left:var(--ci);top:calc(var(--ft) + 8vh)}
+#seq .p-tr{right:var(--ci);top:calc(var(--ft) + 8vh)}
+#seq .p-br{right:var(--ci);bottom:calc(var(--fb) + 9vh)}
+#seq .p-c{top:calc(var(--ft) + (100svh - var(--ft) - var(--fb))/2)}
+#seq .b-cap.p-tl,#seq .b-cap.p-tr{font-size:clamp(44px,5.4vw,100px);font-weight:300}
+#seq .b-cap.big{font-size:clamp(64px,9vw,170px);font-weight:300}
+#seq .code-cap{font-size:clamp(22px,2.2vw,38px)}
+#seq .b-end .wm2{font-size:clamp(52px,7.6vw,140px);font-weight:300}
+#skip{right:calc(var(--pad) + 22px);bottom:calc(var(--fb) + 22px)}
+.hud{bottom:24px}
+/* sections fit one screen */
+.sec{padding:10vh var(--pad);min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.sec .lab{margin-bottom:18px}
+.sec .H{font-size:clamp(30px,3.2vw,58px)}
+.sec .sub{margin-top:14px;font-size:clamp(15px,1.05vw,17px)}
+.os{font-size:clamp(40px,4.6vw,86px)}
+.os-sub{margin-top:12px;font-size:clamp(18px,1.8vw,30px)}
+.eng{width:min(600px,58vh,100%);margin:32px auto 0}
+.node{padding:9px 6px}
+.node b{font-size:clamp(8px,.85vw,12px)}
+.node span{font-size:clamp(10px,.95vw,14px);margin-top:3px}
+.eng .core b{font-size:clamp(36px,5.4vw,72px)}
+.eng-foot{margin-top:26px}
+.eng-foot h3{font-size:clamp(20px,1.8vw,30px)}
+.eng-foot p{margin-top:8px;font-size:clamp(14px,1.1vw,17px)}
+.concepts{margin-top:32px;max-width:1040px;gap:18px}
+.cc .scr{aspect-ratio:4/3}
+.cc .lab{margin-top:12px}
+.flow{margin-top:22px;justify-content:flex-start;max-width:1040px}
+.mem{margin-top:40px}
+.shared{margin-top:30px}
+#log{height:260px}
+.ctl{padding:22px 26px 16px}
+.ctl .hd{padding-bottom:14px}
+.sl{padding:10px 0 0}
+.tg{padding:10px 0}
+.kinds{margin-top:32px;max-width:1000px;gap:14px}
+.kind{padding:24px 16px 20px}
+.kind svg{width:34px;height:34px}
+.kind span{margin-top:10px}
+.split{gap:5vw}
+#era .wm2{margin-top:40px}
+#era .btn{margin-top:26px}
+@media (max-width:900px){
+ :root{--ft:70px;--ci:28px}
+ #seq .vwrap,#seq .lens,#seq .shade,#seq .vig{top:var(--ft);left:12px;right:12px;bottom:auto;height:58svh;border-radius:16px}
+ #seq .b-s{left:20px;right:20px;width:auto;bottom:9vh}
+ #seq .b-s .H{font-size:clamp(30px,8.4vw,42px)}
+ #seq .p-br{right:20px;left:20px;bottom:9vh;top:auto}
+ #seq .p-tl{left:28px;top:calc(var(--ft) + 22px)}
+ #seq .p-tr{right:28px;top:calc(var(--ft) + 22px)}
+ #seq .b-s.p-tl{left:20px;right:20px;top:auto;bottom:9vh;width:auto}
+ #seq .p-c{top:calc(var(--ft) + 29svh)}
+ #seq .b-cap.p-tl,#seq .b-cap.p-tr{font-size:clamp(30px,8.6vw,44px)}
+ #seq .b-cap.big{font-size:15vw}
+ #seq .b-s.p-c .H{font-size:clamp(28px,8vw,40px)}
+ #seq .b-s .H{white-space:normal}
+ #seq .b-s.p-c{left:50%;right:auto;width:92vw;bottom:auto}
+ #skip{right:18px;bottom:calc(100svh - var(--ft) - 58svh + 14px)}
+ .sec{min-height:auto;padding:12vh var(--pad)}
+ .eng{width:100%}
+}
 </style>
 </head>
 <body>
