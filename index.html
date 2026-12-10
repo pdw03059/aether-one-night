@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;700;800;900&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#080D09; --bg2:#0C130E; --card:#0E1610; --fg:#F5F5F0; --silver:#B8C2B5; --mute:rgba(214,222,210,.80); --dim:rgba(184,194,181,.42);
@@ -47,7 +47,8 @@ nav .links a{transition:color .3s}nav .links a:hover{color:var(--lime)}
 nav .r{justify-self:end}
 #seq{position:relative;height:1400vh}
 #seq .stick{position:sticky;top:0;height:100svh;overflow:hidden;background:#000;opacity:var(--so,1)}
-#os{margin-top:-100vh;border-top:0;padding-top:46vh}
+#mani{margin-top:-100vh;border-top:0;padding-top:52vh;padding-bottom:16vh;min-height:auto}
+#os{border-top:0}
 #seq{z-index:1}
 .sec,footer{position:relative;z-index:3;background:transparent;border-top-color:rgba(184,194,181,.08)}
 #bgfix{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#050806}
@@ -324,6 +325,33 @@ html.fine,html.fine a,html.fine button,html.fine input{cursor:none}
 #bgfix video{filter:blur(9px) saturate(1.15) brightness(.7)}
 @media (max-width:900px){:root{--ft:70px;--cw:calc(100vw - 24px);--cl:12px;--ci:28px}
  #seq .b-s .H{font-size:clamp(30px,8.4vw,42px)} #seq .b-s.p-c .H{font-size:clamp(30px,8.6vw,44px)} #seq .b-s.p-c{width:92vw} .hud{left:var(--pad);right:var(--pad)}}
+
+/* ===== v7: reel-style intro zoom + heavy display type ===== */
+#seq .vwrap,#seq .shade,#seq .vig,#seq .lens{transform:scale(var(--iz,1));transform-origin:50% 50%;will-change:transform}
+#seq .vwrap,#seq .shade,#seq .vig,#seq .lens{border-radius:calc(22px + var(--ir,0px))}
+#seq .beat .H,#seq .b-cap{font-family:var(--en),var(--kr)}
+#seq .b-s .H{font-family:'Pretendard Variable',var(--kr);font-weight:800;letter-spacing:-.045em;line-height:1.02;font-size:clamp(48px,6vw,118px)}
+#seq .b-s .H .l{font-weight:800}
+#seq .b-s.p-c .H{font-size:clamp(52px,6.4vw,126px)}
+#seq .b-s .en{font-family:var(--en);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(13px,1vw,16px);color:rgba(245,245,240,.82)}
+#seq .b-cap.p-tl,#seq .b-cap.p-tr{font-family:'Inter Tight',var(--kr);font-weight:800;letter-spacing:-.035em;line-height:.92;font-size:clamp(56px,6.6vw,132px)}
+#seq .b-cap.big{font-family:'Inter Tight',var(--kr);font-weight:900;letter-spacing:-.045em;font-size:clamp(72px,10vw,200px)}
+#seq .b-end .wm2{font-family:'Inter Tight';font-weight:900;letter-spacing:-.04em;padding-left:0;font-size:clamp(64px,10vw,200px)}
+#seq .b-end{text-align:center}
+#seq .b-end .echo{position:absolute;left:0;right:0;top:0;pointer-events:none}
+#seq .b-end .echo i{position:absolute;left:0;right:0;top:0;font:normal 900 clamp(64px,10vw,200px)/1 'Inter Tight';letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(245,245,240,.5);transform:translateY(calc(var(--ek,0) * var(--n) * -0.42em));opacity:calc(var(--ek,0) * (1 - var(--n) * .17))}
+#seq .b-end .echo i:nth-child(1){--n:1}#seq .b-end .echo i:nth-child(2){--n:2}#seq .b-end .echo i:nth-child(3){--n:3}#seq .b-end .echo i:nth-child(4){--n:4}#seq .b-end .echo i:nth-child(5){--n:5}
+.mani-t{font-family:'Pretendard Variable',var(--kr);font-weight:800;font-size:clamp(34px,4.3vw,84px);line-height:1.12;letter-spacing:-.04em;max-width:15em}
+.mani-t .w{color:rgba(245,245,240,.16);transition:color .35s}
+.mani-t .w.on{color:var(--fg)}
+.mani-t .w.on.k{color:var(--lime)}
+#intro-veil{position:fixed;inset:0;z-index:70;pointer-events:none;background:#050806;opacity:var(--iv,1)}
+@media (max-width:900px){
+ #seq .b-s .H{font-size:clamp(34px,9.6vw,50px)} #seq .b-s.p-c .H{font-size:clamp(34px,9.6vw,50px)}
+ #seq .b-cap.p-tl,#seq .b-cap.p-tr{font-size:clamp(38px,11vw,56px)} #seq .b-cap.big{font-size:17vw}
+ #seq .b-end .wm2,#seq .b-end .echo i{font-size:17vw}
+ #mani{padding-top:40vh} .mani-t{font-size:clamp(28px,8.2vw,40px)}
+}
 </style>
 </head>
 <body>
@@ -346,9 +374,9 @@ html.fine,html.fine a,html.fine button,html.fine input{cursor:none}
     <div class="acts"><button class="ghost mag" id="openFilm">▶ &nbsp;Film 1:02</button></div>
   </div>
 
-  <div class="beat b-cap p-tl" data-a="7.0" data-b="9.9" data-mx="-140" data-my="40" data-sc="0">One person.</div>
-  <div class="beat b-cap p-c big" data-a="10.3" data-b="14.0" data-mx="0" data-my="0" data-sc=".22">One thought.</div>
-  <div class="beat b-cap p-tr" data-a="14.6" data-b="18.6" data-mx="0" data-my="-220" data-sc="0">Falling<br>like rain.</div>
+  <div class="beat b-cap p-tl" data-a="7.0" data-b="9.9" data-mx="-140" data-my="40" data-sc="0">ONE PERSON.</div>
+  <div class="beat b-cap p-c big" data-a="10.3" data-b="14.0" data-mx="0" data-my="0" data-sc=".22">ONE THOUGHT.</div>
+  <div class="beat b-cap p-tr" data-a="14.6" data-b="18.6" data-mx="0" data-my="-220" data-sc="0">FALLING<br>LIKE RAIN.</div>
   <div class="beat b-cap p-br code-cap" data-a="19.4" data-b="23.2" data-mx="180" data-my="0" data-sc="0">&gt; becoming_code<i>_</i></div>
 
   <div class="beat b-s p-br" data-a="23.8" data-b="29.4" data-mx="160" data-my="90" data-sc="0"><span class="lab">02 / Blueprint</span><h2 class="H">막연한 상상을<span class="l">정교한 설계와 계획으로</span></h2></div>
@@ -356,8 +384,8 @@ html.fine,html.fine a,html.fine button,html.fine input{cursor:none}
     <div class="chips"><span class="chip">ChatGPT</span><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">Grok</span></div>
     <p class="sub">기획부터 개발과 검증까지 함께 움직이는 AI 팀</p></div>
   <div class="beat b-s p-c" data-a="37.8" data-b="44.9" data-mx="0" data-my="0" data-sc=".14"><span class="lab">04 / Core Technology</span><h2 class="H">AI의 지능에<span class="l">10개의 개발 엔진</span></h2></div>
-  <div class="beat b-cap p-tr" data-a="46.0" data-b="52.4" data-mx="-120" data-my="60" data-sc="0">Real by<br>morning.</div>
-  <div class="beat b-end" data-a="56.9" data-b="99"><div class="wm2">SYNAPSE</div><span class="lab">The AI Software Engineering OS</span></div>
+  <div class="beat b-cap p-tr" data-a="46.0" data-b="52.4" data-mx="-120" data-my="60" data-sc="0">REAL BY<br>MORNING.</div>
+  <div class="beat b-end" data-a="56.9" data-b="99"><div class="echo" aria-hidden="true"><i>SYNAPSE</i><i>SYNAPSE</i><i>SYNAPSE</i><i>SYNAPSE</i><i>SYNAPSE</i></div><div class="wm2">SYNAPSE</div><span class="lab">The AI Software Engineering OS</span></div>
 
   <div id="ld"></div>
   <div class="hud"><span id="tc">00:00</span><span class="bar" id="hbar"><i id="hp"></i></span><span class="ch" id="hch">01 — Dusk</span></div>
@@ -365,6 +393,11 @@ html.fine,html.fine a,html.fine button,html.fine input{cursor:none}
 </section>
 
 <div id="bgfix"><video muted playsinline loop preload="none" data-k="sky" data-src="media/loop-sky.mp4" poster="media/loop-sky.jpg"></video><video muted playsinline loop preload="none" data-k="tunnel" data-src="media/bg-tunnel.mp4" poster="media/bg-tunnel.jpg"></video><video muted playsinline loop preload="none" data-k="holo" data-src="media/bg-holo.mp4" poster="media/bg-holo.jpg"></video><video muted playsinline loop preload="none" data-k="server" data-src="media/bg-server.mp4" poster="media/bg-server.jpg"></video><video muted playsinline loop preload="none" data-k="rain" data-src="media/bg-rain.mp4" poster="media/bg-rain.jpg"></video><video muted playsinline loop preload="none" data-k="circuit" data-src="media/bg-circuit.mp4" poster="media/bg-circuit.jpg"></video><video muted playsinline loop preload="none" data-k="particles" data-src="media/bg-particles.mp4" poster="media/bg-particles.jpg"></video></div>
+
+<section class="sec" id="mani" data-bg="sky">
+  <span class="lab">Manifesto</span>
+  <p class="mani-t" id="maniT">하나의 생각이 비가 되어 내리고, 코드가 되어 흐르고, 밤새 시스템이 되어 일어납니다. 아침이 오면 당신의 아이디어는 이미 현실입니다.</p>
+</section>
 
 <section class="sec c" id="os" data-bg="tunnel">
   <span class="lab rv">04 / Core Technology</span>
@@ -455,6 +488,7 @@ html.fine,html.fine a,html.fine button,html.fine input{cursor:none}
 
 <button id="skip" class="mag" aria-label="인트로 건너뛰고 바로 시작하기"><span><small>Skip intro</small>바로 시작하기</span><span class="ring"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="23"/></svg><svg viewBox="0 0 24 24" style="position:static;inset:auto;width:18px;height:18px;transform:none" fill="none" stroke="#080D09" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></button>
 <div id="veil"></div>
+<div id="intro-veil"></div>
 <div id="fm"><button class="ghost" id="fmx">Close ✕</button><video id="fmv" controls playsinline preload="none" poster="media/film-poster.jpg"></video></div>
 
 <script>
@@ -483,6 +517,7 @@ function frame(){
   if(sv.readyState>=1 && !seeking && Math.abs(sv.currentTime-cur)>.035){ try{sv.currentTime=cur;}catch(e){} }
   if(sv.readyState>=2 && (++ambN%3===0)){ try{ actx.drawImage(sv,0,0,48,27);}catch(e){} }
   const t=cur, mob=innerWidth<=900;
+  if(endEl) endEl.style.setProperty('--ek',(1-sm(56.9,59.2,t)).toFixed(3));
   let ci=0; CH.forEach((c,i)=>{ if(t>=c[0]) ci=i; }); const a=CH[ci][0], b=(CH[ci+1]||[DUR])[0]; const lp=(t-a)/Math.max(.01,b-a), dir=ci%2?-1:1;
   
   beats.forEach(el=>{ const A=+el.dataset.a, B=+el.dataset.b, f=.7; let o=A<0?1-sm(B-f,B,t):Math.min(sm(A,A+f,t),1-sm(B-f,B,t));
@@ -547,13 +582,37 @@ $$('input[type=range]').forEach(r=>{ const f=()=>r.style.setProperty('--v',r.val
 $$('.sw').forEach(s=>s.addEventListener('click',()=>s.classList.toggle('on')));
 
 
+
+/* intro: woman seen from far, camera pushes in */
+(function(){ const IV=document.getElementById('intro-veil'); const D=RM?0:4400; let t0=0, go=false;
+  seq.style.setProperty('--iz','0.28'); seq.style.setProperty('--ir','30px'); const h0=document.querySelector('#seq .beat.b-s'); if(h0) h0.style.visibility='hidden';
+  const begin=()=>{ if(go) return; go=true; t0=performance.now(); requestAnimationFrame(step); };
+  if(sv.readyState>=2) setTimeout(begin,150); else { sv.addEventListener('loadeddata',()=>setTimeout(begin,150),{once:true}); setTimeout(begin,2600); }
+  const ez=u=>{u=Math.max(0,(u-.12)/.88); return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;};
+  function step(){ const u=Math.min(1,(performance.now()-t0)/Math.max(1,D)); const e=ez(u);
+    const sy=Math.min(1,scrollY/(innerHeight*.6)); const k=Math.max(e,sy);
+    seq.style.setProperty('--iz',(0.28+0.72*k).toFixed(4)); seq.style.setProperty('--ir',((1-k)*30).toFixed(1)+'px');
+    IV.style.setProperty('--iv',Math.max(0,1-u*3.5).toFixed(3));
+    const hero=document.querySelector('#seq .beat.b-s'); if(hero){ hero.style.visibility=k<.9?'hidden':'visible'; hero.style.opacity=Math.min(1,Math.max(0,(k-.9)/.1)).toFixed(2);}
+    if(k<1) requestAnimationFrame(step); else { IV.remove(); if(hero) hero.style.visibility='visible'; } }
+  })();
+/* echo collapse for end wordmark */
+const endEl=document.querySelector('#seq .b-end');
+/* manifesto word reveal */
+(function(){ const el=document.getElementById('maniT'); const keys=['현실입니다.','아이디어는'];
+  el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>'<span class="w'+(keys.includes(w)?' k':'')+'">'+w+'</span>').join(' ');
+  const ws=[...el.querySelectorAll('.w')];
+  function upd(){ const r=el.getBoundingClientRect(); const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));
+    const n=Math.round(p*ws.length); ws.forEach((w,i)=>w.classList.toggle('on',i<n)); }
+  addEventListener('scroll',upd,{passive:true}); upd(); })();
+
 /* skip intro */
 const skip=$('#skip'), veil=$('#veil');
 function skipUpd(){ const r=seq.getBoundingClientRect(); const span=seq.offsetHeight-2*innerHeight; const sp=Math.min(1,Math.max(0,-r.top/span));
   skip.style.setProperty('--off',(144.5*(1-sp)).toFixed(1)); skip.classList.toggle('hide', -r.top>span-innerHeight*.2); }
 addEventListener('scroll',skipUpd,{passive:true}); skipUpd();
 skip.addEventListener('click',()=>{ veil.classList.add('on');
-  setTimeout(()=>{ const y=document.getElementById('os').getBoundingClientRect().top+scrollY-innerHeight*.08; scrollTo({top:y,behavior:"instant"}); onScroll(); cur=target; bgPick(); skipUpd();
+  setTimeout(()=>{ const y=document.getElementById('mani').getBoundingClientRect().top+scrollY+innerHeight*.05; scrollTo({top:y,behavior:"instant"}); onScroll(); cur=target; bgPick(); skipUpd();
     setTimeout(()=>veil.classList.remove('on'),120); },400); });
 
 const IDEAS=['복싱 체육관 회원 예약 앱','밤사이 수상한 로그인을 찾는 대시보드','팀이 함께 쓰는 재고 관리 도구','냉장고 재료로 장보기 목록 만들기'];
