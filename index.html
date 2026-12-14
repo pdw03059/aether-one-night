@@ -453,7 +453,7 @@ html.fine,html.fine a,html.fine button,html.fine input{cursor:none}
 
 <section class="sec" id="mani" data-bg="sky">
   <span class="lab">How it works</span>
-  <h2 class="mani-t" id="maniT">말하면|만들어집니다</h2>
+  <h2 class="mani-t" id="maniT">아이디어에서|출시까지</h2>
   <div class="steps">
     <div class="st"><b>01</b><strong>Describe</strong><span>만들고 싶은 것을 말로 설명합니다</span></div>
     <div class="st"><b>02</b><strong>Build</strong><span>AI 팀이 기획 디자인 개발을 나눠 진행합니다</span></div>
@@ -662,7 +662,7 @@ $$('.sw').forEach(s=>s.addEventListener('click',()=>s.classList.toggle('on')));
 /* echo collapse for end wordmark */
 const endEl=document.querySelector('#seq .b-end');
 /* manifesto word reveal */
-(function(){ const el=document.getElementById('maniT'); const keys=['만들어집니다'];
+(function(){ const el=document.getElementById('maniT'); const keys=['출시까지'];
   el.innerHTML=el.textContent.trim().split('|').map(line=>line.split(/\s+/).map(w=>'<span class="w'+(keys.includes(w)?' k':'')+'">'+w+'</span>').join(' ')).join('<br>');
   const ws=[...el.querySelectorAll('.w')];
   function upd(){ const r=el.getBoundingClientRect(); const p=Math.min(1,Math.max(0,(innerHeight*.95-r.top)/(r.height+innerHeight*.15)));
