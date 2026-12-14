@@ -400,6 +400,15 @@ html.fine,html.fine a,html.fine button,html.fine input{cursor:none}
  #seq .b-cap .ko-s{font-size:15px;margin-top:12px}
  #seq .b-s .H,#seq .b-s.p-c .H{font-size:clamp(32px,9vw,44px)}
 }
+
+/* ===== v12: how-it-works block ===== */
+.mani-t{font-size:clamp(56px,7vw,136px);line-height:1.02;letter-spacing:-.05em;font-weight:600;margin-top:6px}
+.mani-t .w{color:rgba(245,245,240,.28)}
+.steps{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,48px);max-width:1200px;border-top:1px solid rgba(245,245,240,.16);padding-top:28px}
+.st b{display:block;font:600 12px 'Inter Tight';letter-spacing:.2em;color:var(--lime)}
+.st strong{display:block;margin-top:14px;font:600 clamp(24px,2.2vw,38px)/1 'Inter Tight';letter-spacing:-.03em;color:var(--fg)}
+.st span{display:block;margin-top:12px;font:500 clamp(14px,1.05vw,17px)/1.55 'Pretendard Variable',var(--kr);color:rgba(245,245,240,.78);letter-spacing:-.01em}
+@media (max-width:900px){.mani-t{font-size:clamp(48px,14vw,68px)} .steps{grid-template-columns:1fr;gap:24px;margin-top:36px}}
 </style>
 </head>
 <body>
@@ -443,8 +452,13 @@ html.fine,html.fine a,html.fine button,html.fine input{cursor:none}
 <div id="bgfix"><video muted playsinline loop preload="none" data-k="sky" data-src="media/loop-sky.mp4" poster="media/loop-sky.jpg"></video><video muted playsinline loop preload="none" data-k="tunnel" data-src="media/bg-tunnel.mp4" poster="media/bg-tunnel.jpg"></video><video muted playsinline loop preload="none" data-k="holo" data-src="media/bg-holo.mp4" poster="media/bg-holo.jpg"></video><video muted playsinline loop preload="none" data-k="server" data-src="media/bg-server.mp4" poster="media/bg-server.jpg"></video><video muted playsinline loop preload="none" data-k="rain" data-src="media/bg-rain.mp4" poster="media/bg-rain.jpg"></video><video muted playsinline loop preload="none" data-k="circuit" data-src="media/bg-circuit.mp4" poster="media/bg-circuit.jpg"></video><video muted playsinline loop preload="none" data-k="particles" data-src="media/bg-particles.mp4" poster="media/bg-particles.jpg"></video></div>
 
 <section class="sec" id="mani" data-bg="sky">
-  <span class="lab">Manifesto</span>
-  <p class="mani-t" id="maniT">만들고 싶은 것을 말하세요|기획 디자인 개발 검증까지|SYNAPSE AI 팀이 끝까지 완성합니다</p>
+  <span class="lab">How it works</span>
+  <h2 class="mani-t" id="maniT">말하면|만들어집니다</h2>
+  <div class="steps">
+    <div class="st"><b>01</b><strong>Describe</strong><span>만들고 싶은 것을 말로 설명합니다</span></div>
+    <div class="st"><b>02</b><strong>Build</strong><span>AI 팀이 기획 디자인 개발을 나눠 진행합니다</span></div>
+    <div class="st"><b>03</b><strong>Verify</strong><span>교차 검토와 실제 테스트로 완성도를 확인합니다</span></div>
+  </div>
 </section>
 
 <section class="sec c" id="os" data-bg="tunnel">
@@ -648,7 +662,7 @@ $$('.sw').forEach(s=>s.addEventListener('click',()=>s.classList.toggle('on')));
 /* echo collapse for end wordmark */
 const endEl=document.querySelector('#seq .b-end');
 /* manifesto word reveal */
-(function(){ const el=document.getElementById('maniT'); const keys=['SYNAPSE','AI','팀이','완성합니다'];
+(function(){ const el=document.getElementById('maniT'); const keys=['만들어집니다'];
   el.innerHTML=el.textContent.trim().split('|').map(line=>line.split(/\s+/).map(w=>'<span class="w'+(keys.includes(w)?' k':'')+'">'+w+'</span>').join(' ')).join('<br>');
   const ws=[...el.querySelectorAll('.w')];
   function upd(){ const r=el.getBoundingClientRect(); const p=Math.min(1,Math.max(0,(innerHeight*.95-r.top)/(r.height+innerHeight*.15)));
